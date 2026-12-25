@@ -136,12 +136,12 @@ dialog form{padding:22px 18px calc(18px + env(safe-area-inset-bottom))}dialog h2
 .s>button:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.maplibregl-ctrl-top-right{top:66px}.maplibregl-ctrl-bottom-right{bottom:0}
 dialog{margin:auto;border-radius:22px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.dish.g-soup,.th:has(.g-soup){--t:#ffd8bd}.dish.g-han,.th:has(.g-han){--t:#ffe894}.dish.g-jung,.th:has(.g-jung){--t:#ffc8bd}.dish.g-il,.th:has(.g-il){--t:#bfe3ff}.dish.g-asia,.th:has(.g-asia){--t:#bdf0d6}.dish.g-bun,.th:has(.g-bun){--t:#e2d8ff}.dish.g-sea,.th:has(.g-sea){--t:#b5ebf4}.dish.g-cafe,.th:has(.g-cafe){--t:#ffd0e0}.dish.g-tour,.th:has(.g-tour){--t:#cfeeb8}
-/* 색: 머리는 토마토, 음식 칸은 종류마다 다른 색, 바탕은 흰색 */
+:root{--t:#fff4ea}
+/* 색: 머리는 토마토, 그림 배경은 연한 살구 한 가지, 바탕은 흰색 */
 #home{padding-top:0}#home>.top,#home>#find{background:var(--red);box-shadow:0 0 0 100vmax var(--red);clip-path:inset(0 -100vmax)}#home>.top{padding-top:env(safe-area-inset-top);min-height:60px}#home>.top h1{color:#fff;font-size:23px}#home>.top button{background:#fff;color:var(--redt);font-weight:800}
 #home>#find{padding-block:4px 16px;margin-bottom:16px}#home>#find>div{background:#fff}#home>#find :focus-visible{outline-color:var(--gim)}
 #pick .dish,.cards .th,.s .th,.s.on .th{background:var(--t)}#pick button:hover:not(:disabled) .dish,#pick button[aria-pressed=true] .dish{background:var(--t)}
-#promo button{background:#ffd53d}#promo button+button{background:#8ed2ff}
+#promo button,#promo button+button{background:var(--t)}#home .src button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 1.5px #d9dde0}
 </style></head><body class="home">
 <main id="home">
 <div class="top"><h1>아빠수저 맛집 지도</h1><button data-taste>내 입맛</button></div>
@@ -311,7 +311,7 @@ const A=[
 ].map(a=>[...a.slice(0,5),['관광지'],a[5],'',a[6]||'',[],'',3])).map((a,i)=>({i,k:a[11],n:a[0],r:a[1],ad:a[2],p:[a[3],a[4]],t:a[5],m:a[6],h:a[7],off:a[8],v:a[9],c:a[10]}));
 const O={uni:['전주대 앞',35.8143,127.0905],shin:['전주 신시가지',35.8170,127.1060],han:['전주 한옥마을',35.8150,127.1530],jst:['전주역',35.8498,127.1617],ist:['익산역',35.9405,126.9465],cst:['춘천역',37.8848,127.7167],air:['제주공항',33.5071,126.4930]};
 // ── 음식 그림은 img/*.webp (직접 그린 일러스트)
-const TINT={soup:'#ffe9d9',han:'#fff3c9',jung:'#ffe1db',il:'#dff1ff',asia:'#dcf6ec',bun:'#fff0b8',sea:'#d9f3fb',cafe:'#fde8ef'};const art=k=>`<img class="dish g-${k}" src="img/${k}.webp" alt="" width="360" height="360" draggable="false">`;
+const art=k=>`<img class="dish g-${k}" src="img/${k}.webp" alt="" width="360" height="360" draggable="false">`;
 const GN={soup:'국밥·탕',il:'일식',bun:'분식·치킨',jung:'중식',sea:'해산물',han:'한식',cafe:'카페·빵',asia:'아시아'},TG={soup:'국밥·탕,콩나물국밥,순대·내장,해장국,삼계탕,흑염소',han:'우동·국수,막국수,순두부·두부,버섯·전골,족발,소갈비·고기,비빔밥,닭갈비,흑돼지',jung:'짬뽕·중식',il:'라멘,돈까스,초밥',asia:'태국·아시아',bun:'김밥,치킨,떡볶이',sea:'새우·생선회',cafe:'빵,카페·브런치',tour:'관광지'};
 const T2G={};for(const k in TG)TG[k].split(',').forEach(t=>T2G[t]=k);A.forEach(s=>s.g=s.n==='승구우동'?'il':T2G[s.t[0]]);
 const KEY='appasuzeo-map-2';let S={t:{},src:{1:1,2:1},region:'전주·완주',origin:'',radius:'',q:'',pt:null},view=0,gen=new Set(),open=-1,map,mk=[],me,wishLoad;
@@ -326,7 +326,7 @@ const GK=['soup','han','jung','il','asia','bun','sea','cafe'],base=()=>A.filter(
 function srcs(){const b=base().filter(s=>!view||!gen.size||gen.has(s.g));document.querySelectorAll('.src').forEach(e=>e.innerHTML=[1,2].map(k=>`<button type="button" data-s="${k}" style="--c:${KD[k][1]}" aria-pressed="${!!S.src[k]}">${k===1?'아빠수저 간 집':'구글 인기 맛집'}<b>${b.filter(s=>s.k===k).length}</b></button>`).join(''))}
 document.addEventListener('click',e=>{const b=e.target.closest('.src [data-s]');if(!b)return;const k=b.dataset.s,o=k==='1'?'2':'1',p=b.parentNode;S.src[k]=S.src[k]?0:1;if(!S.src[k]&&!S.src[o])S.src[o]=1;save();if(view){open=-1;chips();draw(true)}else home();p.querySelector(`[data-s="${k}"]`)?.focus()});
 function home(){srcs();const n={};all().forEach(s=>n[s.g]=(n[s.g]||0)+1);for(const g of[...gen])if(!n[g])gen.delete(g);
- const f=document.activeElement?.dataset?.p;$('pick').innerHTML=GK.map(k=>`<button data-p="${k}" style="--t:${TINT[k]}" aria-pressed="${gen.has(k)}"${n[k]?'':' disabled'} aria-label="${GN[k]} ${n[k]?n[k]+'곳':'이 지역에는 아직 없음'}">${art(k)}${GN[k]}</button>`).join('');if(f)$('pick').querySelector(`[data-p=${f}]`)?.focus();
+ const f=document.activeElement?.dataset?.p;$('pick').innerHTML=GK.map(k=>`<button data-p="${k}" aria-pressed="${gen.has(k)}"${n[k]?'':' disabled'} aria-label="${GN[k]} ${n[k]?n[k]+'곳':'이 지역에는 아직 없음'}">${art(k)}${GN[k]}</button>`).join('');if(f)$('pick').querySelector(`[data-p=${f}]`)?.focus();
  const c=pool().length;$('see').textContent=`${gen.size<3?[...gen].map(g=>GN[g]).join(', '):`고른 음식 ${gen.size}가지`} ${c}곳 지도에서 보기`;$('go-bar').classList.toggle('on',gen.size>0);$('gm-b').disabled=!c;
  $('lists').innerHTML=[1,2].map(k=>{const r=pool().filter(s=>s.k===k);return r.length?`<div class="hh"><h2>${k===1?'아빠수저가 최근 다녀온 집':'구글 인기 맛집'}</h2><button data-all="${k}">${r.length}곳 전체</button></div><div class="cards">${r.slice(0,k===1?12:12).map(s=>`<button data-shop="${s.i}"><span class="th">${art(s.g)}${s.v[0]?`<span class="vid">${s.v[0][0]} 영상</span>`:''}</span><b>${esc(s.n)}</b><span class="m">${esc(k===1?s.m.split(/(?<=\.) /)[0]:s.t.join(', '))}</span></button>`).join('')}</div>`:''}).join('');
  const L=Object.keys(S.t).length;document.querySelectorAll('[data-taste]').forEach(b=>b.textContent=L?`내 입맛 ${L}개`:'내 입맛')}
@@ -351,7 +351,7 @@ function spoon(id){const K=kinds();$('stage').innerHTML=`<div id="table"><button
 function cup8(){let now=mix(kinds()),next=[],i=0;const step=()=>{
   if(i>=now.length-1){if(i<now.length)next.push(now[i]);now=next;next=[];i=0}
   if(now.length===1){const g=now[0],n=pool().filter(s=>s.g===g).length;$('stage').innerHTML=`<div id="win">${art(g)}<p>오늘의 우승 메뉴</p><h3>${GN[g]}</h3><div class="row"><button class="big" id="w-go">${n}곳 보기</button><button id="w-re">한 번 더</button></div></div>`;$('w-go').onclick=()=>go(1,[g]);$('w-re').onclick=()=>play(1);return}
-  const a=now[i],b=now[i+1],t=Math.floor(now.length/2);$('stage').innerHTML=`<p>${now.length===2?'결승':`${now.length}강 ${i/2+1}/${t}`}. 더 먹고 싶은 쪽을 누르세요</p><div id="vs"><button data-v="${a}" style="--t:${TINT[a]}">${art(a)}${GN[a]}</button><button data-v="${b}" style="--t:${TINT[b]}">${art(b)}${GN[b]}</button></div>`;
+  const a=now[i],b=now[i+1],t=Math.floor(now.length/2);$('stage').innerHTML=`<p>${now.length===2?'결승':`${now.length}강 ${i/2+1}/${t}`}. 더 먹고 싶은 쪽을 누르세요</p><div id="vs"><button data-v="${a}">${art(a)}${GN[a]}</button><button data-v="${b}">${art(b)}${GN[b]}</button></div>`;
   $('vs').onclick=e=>{const x=e.target.closest('button');if(!x)return;next.push(x.dataset.v);i+=2;step()}};step()}
 function sticks(id){const c=mix(pool()).slice(0,5);$('stage').innerHTML=`<p>젓가락 하나를 뽑으세요</p><div id="cup">${c.map((s,i)=>`<button style="--i:${i+(5-c.length)/2}" data-c="${i}" aria-label="${i+1}번 젓가락"></button>`).join('')}<div>아빠수저</div></div>`;
  $('cup').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$('cup').querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('up');setTimeout(()=>id===run&&win(c[+b.dataset.c]),calm()?100:850)}}
