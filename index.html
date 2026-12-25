@@ -3,7 +3,7 @@
 <title>아빠수저 맛집 지도</title>
 <meta name="description" content="오늘 뭐 먹지? 먹고 싶은 음식을 고르면 아빠수저가 다녀온 집과 구글 인기 맛집을 지도에서 보여드려요.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ee4b2f">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
@@ -121,9 +121,9 @@ dialog form{padding:22px 18px calc(18px + env(safe-area-inset-bottom))}dialog h2
 .pin{cursor:pointer;width:42px;height:48px;background:none;border:0;padding:0;min-height:0;border-radius:21px}
 .pin .c{position:absolute;inset:0 0 6px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 2px 5px #0004;transition:scale .2s var(--ease);transform-origin:50% 100%}.pin .c .dish{scale:1.12;translate:0 -4%}
 .pin .c::after{content:"";position:absolute;left:50%;bottom:-9px;width:10px;height:7px;translate:-50% 0;background:var(--c);clip-path:polygon(0 0,100% 0,50% 100%)}
-.pin:hover{z-index:800!important}.pin:hover .c{scale:1.1}.pin.big{z-index:900!important}.pin.big .c{scale:1.35;background:#fff4f1}
-.pin.mini:not(.big){width:24px;height:24px}.pin.mini:not(.big) .c{inset:4px;border:3px solid #fff;background:var(--c)}.pin.mini:not(.big) .c>*,.pin.mini:not(.big) .c::after{display:none}
-.pin.mini:not(.big)[data-l] b{font-size:12px;font-weight:700}.pin.mini:not(.big)[data-l=b] b{top:calc(100% - 3px)}.pin.mini:not(.big)[data-l=r] b,.pin.mini:not(.big)[data-l=l] b{top:3px}.pin.mini:not(.big)[data-l=r] b{left:calc(100% - 2px)}.pin.mini:not(.big)[data-l=l] b{right:calc(100% - 2px)}
+.pin:hover{z-index:800!important}.pin:hover .c{scale:1.1}.pin.big{z-index:900!important}.pin.big{width:58px;height:94px}.pin.big .c{inset:0 0 32px;border-width:5px;border-radius:50%/47% 47% 53% 53%;transform-origin:50% 150%;animation:spoon .35s var(--ease)}.pin.big .c::after{width:9px;height:35px;bottom:-37px;clip-path:none;border-radius:2px 2px 6px 6px;box-shadow:0 2px 3px #0004}.pin.big:hover .c{scale:1}@keyframes spoon{from{scale:.5}}@media(prefers-reduced-motion:reduce){.pin.big .c{animation:none}}
+.pin.mini:not(.big){width:24px;height:24px;translate:0 12px}.pin.mini:not(.big)::before{content:'';position:absolute;inset:-6px;border-radius:50%}.pin.mini:not(.big) .c{inset:4px;border:3px solid #fff;background:var(--c)}.pin.mini:not(.big) .c>*,.pin.mini:not(.big) .c::after{display:none}
+.pin.mini:not(.big)[data-l] b{font-size:13px;font-weight:800;color:color-mix(in srgb,var(--c) 84%,#000)}.pin.mini:not(.big)[data-l=b] b{top:calc(100% - 3px)}.pin.mini:not(.big)[data-l=r] b,.pin.mini:not(.big)[data-l=l] b{top:3px}.pin.mini:not(.big)[data-l=r] b{left:calc(100% - 2px)}.pin.mini:not(.big)[data-l=l] b{right:calc(100% - 2px)}
 .pin b{position:absolute;white-space:nowrap;font-weight:800;font-size:13px;line-height:17px;letter-spacing:-.02em;color:var(--gim);text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff,0 0 4px #fff;display:none;top:100%;left:50%;translate:-50% 0}
 .pin[data-l] b,.pin:hover b,.pin.big b{display:block}.pin[data-l=r] b{top:12px;left:calc(100% + 3px);translate:0}.pin[data-l=l] b{top:12px;left:auto;right:calc(100% + 3px);translate:0}.pin.big b{top:100%;left:50%;right:auto;translate:-50% 0;font-size:15px}
 .me{width:20px;height:20px;background:#1467d8;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 8px #1467d833,0 1px 4px #0006}
@@ -136,6 +136,12 @@ dialog form{padding:22px 18px calc(18px + env(safe-area-inset-bottom))}dialog h2
 .s>button:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.maplibregl-ctrl-top-right{top:66px}.maplibregl-ctrl-bottom-right{bottom:0}
 dialog{margin:auto;border-radius:22px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.dish.g-soup,.th:has(.g-soup){--t:#ffd8bd}.dish.g-han,.th:has(.g-han){--t:#ffe894}.dish.g-jung,.th:has(.g-jung){--t:#ffc8bd}.dish.g-il,.th:has(.g-il){--t:#bfe3ff}.dish.g-asia,.th:has(.g-asia){--t:#bdf0d6}.dish.g-bun,.th:has(.g-bun){--t:#e2d8ff}.dish.g-sea,.th:has(.g-sea){--t:#b5ebf4}.dish.g-cafe,.th:has(.g-cafe){--t:#ffd0e0}.dish.g-tour,.th:has(.g-tour){--t:#cfeeb8}
+/* 색: 머리는 토마토, 음식 칸은 종류마다 다른 색, 바탕은 흰색 */
+#home{padding-top:0}#home>.top,#home>#find{background:var(--red);box-shadow:0 0 0 100vmax var(--red);clip-path:inset(0 -100vmax)}#home>.top{padding-top:env(safe-area-inset-top);min-height:60px}#home>.top h1{color:#fff;font-size:23px}#home>.top button{background:#fff;color:var(--redt);font-weight:800}
+#home>#find{padding-block:4px 16px;margin-bottom:16px}#home>#find>div{background:#fff}#home>#find :focus-visible{outline-color:var(--gim)}
+#pick .dish,.cards .th,.s .th,.s.on .th{background:var(--t)}#pick button:hover:not(:disabled) .dish,#pick button[aria-pressed=true] .dish{background:var(--t)}
+#promo button{background:#ffd53d}#promo button+button{background:#8ed2ff}
 </style></head><body class="home">
 <main id="home">
 <div class="top"><h1>아빠수저 맛집 지도</h1><button data-taste>내 입맛</button></div>
@@ -305,7 +311,7 @@ const A=[
 ].map(a=>[...a.slice(0,5),['관광지'],a[5],'',a[6]||'',[],'',3])).map((a,i)=>({i,k:a[11],n:a[0],r:a[1],ad:a[2],p:[a[3],a[4]],t:a[5],m:a[6],h:a[7],off:a[8],v:a[9],c:a[10]}));
 const O={uni:['전주대 앞',35.8143,127.0905],shin:['전주 신시가지',35.8170,127.1060],han:['전주 한옥마을',35.8150,127.1530],jst:['전주역',35.8498,127.1617],ist:['익산역',35.9405,126.9465],cst:['춘천역',37.8848,127.7167],air:['제주공항',33.5071,126.4930]};
 // ── 음식 그림은 img/*.webp (직접 그린 일러스트)
-const TINT={soup:'#ffe9d9',han:'#fff3c9',jung:'#ffe1db',il:'#dff1ff',asia:'#dcf6ec',bun:'#fff0b8',sea:'#d9f3fb',cafe:'#fde8ef'};const art=k=>`<img class="dish" src="img/${k}.webp" alt="" width="360" height="360" draggable="false">`;
+const TINT={soup:'#ffe9d9',han:'#fff3c9',jung:'#ffe1db',il:'#dff1ff',asia:'#dcf6ec',bun:'#fff0b8',sea:'#d9f3fb',cafe:'#fde8ef'};const art=k=>`<img class="dish g-${k}" src="img/${k}.webp" alt="" width="360" height="360" draggable="false">`;
 const GN={soup:'국밥·탕',il:'일식',bun:'분식·치킨',jung:'중식',sea:'해산물',han:'한식',cafe:'카페·빵',asia:'아시아'},TG={soup:'국밥·탕,콩나물국밥,순대·내장,해장국,삼계탕,흑염소',han:'우동·국수,막국수,순두부·두부,버섯·전골,족발,소갈비·고기,비빔밥,닭갈비,흑돼지',jung:'짬뽕·중식',il:'라멘,돈까스,초밥',asia:'태국·아시아',bun:'김밥,치킨,떡볶이',sea:'새우·생선회',cafe:'빵,카페·브런치',tour:'관광지'};
 const T2G={};for(const k in TG)TG[k].split(',').forEach(t=>T2G[t]=k);A.forEach(s=>s.g=s.n==='승구우동'?'il':T2G[s.t[0]]);
 const KEY='appasuzeo-map-2';let S={t:{},src:{1:1,2:1},region:'전주·완주',origin:'',radius:'',q:'',pt:null},view=0,gen=new Set(),open=-1,map,mk=[],me,wishLoad;
@@ -363,13 +369,13 @@ const paint=(m,s,on)=>{const e=m.getElement();e.className=e.className.replace(/ 
 // 겹치는 표시는 점으로 줄이고, 가게 이름은 자리가 나는 쪽(아래, 오른쪽, 왼쪽)에 붙인다
 const tw=new Map(),cx=document.createElement('canvas').getContext('2d');let lq=0;
 const wid=t=>{if(!tw.has(t)){cx.font='800 13px "Pretendard Variable",sans-serif';tw.set(t,cx.measureText(t).width+4)}return tw.get(t)};
-function lay(){if(lq||!map)return;lq=requestAnimationFrame(()=>{lq=0;const R=mk.map((m,i)=>m._on&&{e:m.getElement(),s:A[i],p:map.project(m.getLngLat())}).filter(Boolean).sort((a,b)=>(b.s.i===open)-(a.s.i===open)||likes(b.s).length-likes(a.s).length||a.s.k-b.s.k||a.s.i-b.s.i),B=[],F=[];
- for(const r of R){const{x,y}=r.p,o=r.s.i===open,mini=!o&&F.some(f=>Math.hypot(f.p.x-x,f.p.y-y)<(f.s.i===open?46:33));r.e.classList.toggle('mini',mini);delete r.e.dataset.l;if(!mini){F.push(r);r.b=o?[x-29,y-62,x+29,y]:[x-21,y-48,x+21,y];B.push(r.b)}}
+function lay(){if(lq||!map)return;lq=requestAnimationFrame(()=>{lq=0;const R=mk.map((m,i)=>m._on&&{e:m.getElement(),s:A[i],p:map.project(m.getLngLat())}).filter(Boolean).sort((a,b)=>(b.s.i===open)-(a.s.i===open)||likes(b.s).length-likes(a.s).length||a.s.k-b.s.k||a.s.i-b.s.i),B=[],F=[],far=map.getZoom()<14;
+ for(const r of R){const{x,y}=r.p,o=r.s.i===open,mini=!o&&(far||F.some(f=>Math.hypot(f.p.x-x,f.p.y-y)<(f.s.i===open?46:33)));r.e.classList.toggle('mini',mini);delete r.e.dataset.l;if(!mini){F.push(r);r.b=o?[x-29,y-94,x+29,y]:[x-21,y-48,x+21,y];B.push(r.b)}}
  const W=$('map').clientWidth,Y=H()-(phone()?cover():0);B.push([0,0,W,66],[W-62,60,W,215]);
  const hit=(b,me)=>b[0]<2||b[2]>W-2||b[3]>Y||B.some(q=>q!==me&&b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);
- const D=R.filter(r=>r.e.classList.contains('mini'));for(const r of D){const{x,y}=r.p;r.b=[x-9,y-21,x+9,y-3];B.push(r.b)}
+ const D=R.filter(r=>r.e.classList.contains('mini'));for(const r of D){const x=r.p.x,y=r.p.y+12;r.b=[x-9,y-21,x+9,y-3];B.push(r.b)}
  for(const r of F){const{x,y}=r.p,w=wid(r.s.n.replace(/ \(.*/,'')),c=[['b',[x-w/2,y,x+w/2,y+17]],['r',[x+24,y-36,x+24+w,y-19]],['l',[x-24-w,y-36,x-24,y-19]]],k=r.s.i===open?c[0]:c.find(q=>!hit(q[1],r.b));if(k){r.e.dataset.l=k[0];B.push(k[1])}}
- for(const r of D){const{x,y}=r.p,w=wid(r.s.n.replace(/ \(.*/,''))*.94,k=[['r',[x+10,y-21,x+10+w,y-4]],['l',[x-10-w,y-21,x-10,y-4]],['b',[x-w/2,y-3,x+w/2,y+13]]].find(q=>!hit(q[1],r.b));if(k){r.e.dataset.l=k[0];B.push(k[1])}}})}
+ for(const r of D){const x=r.p.x,y=r.p.y+12,w=wid(r.s.n.replace(/ \(.*/,'')),k=[['r',[x+10,y-21,x+10+w,y-4]],['l',[x-10-w,y-21,x-10,y-4]],['b',[x-w/2,y-3,x+w/2,y+13]]].find(q=>!hit(q[1],r.b));if(k){r.e.dataset.l=k[0];B.push(k[1])}}})}
 function pick(){const f=from(),q=S.q.trim().toLowerCase();let hid=0;
  const r=A.filter(s=>{if((view===1?s.k>2||!S.src[s.k]:s.k!==view)||gen.size&&!gen.has(s.g)||S.region&&s.r!==S.region)return 0;if(bad(s)){hid++;return 0}
   s.d=f?km(f,s.p):null;if(f&&S.radius&&s.d>+S.radius)return 0;return !q||[s.n,s.ad,s.m,...s.t].join(' ').toLowerCase().includes(q)});
@@ -403,7 +409,7 @@ function mapInit(){maplibregl.setWorkerUrl('lib/maplibre-gl-csp-worker.js');
  maplibregl.addProtocol('gl',async q=>{const r=await fetch('fonts/'+q.url.slice(5)).catch(()=>null);return{data:r&&r.ok?await r.arrayBuffer():new ArrayBuffer(0)}});/* 글꼴 파일이 없는 글자가 있어도 그 구역 지도는 그린다 */
  const th=document.documentElement.dataset.theme,dk=th?th==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
  const V=dk?{bg:'#18262e',res:'#1b2a32',com:'#232f37',ind:'#1f292f',edu:'#1f3030',hos:'#2e2329',wood:'#1c3227',grass:'#1f352a',farm:'#1f2d27',sand:'#2b2a22',water:'#13384b',ww:'#1f5872',rd:'#34505d',rdc:'#152730',mn:'#2b434e',mw:'#7a5f2a',mwc:'#3a2c14',bld:'#2a3f4a',bl:'#4a6470',lab:'#c9d4d8',halo:'#13262f',rail:'#5d747f'}
- :{bg:'#f9fafb',res:'#f9fafb',com:'#fcf7f6',ind:'#f4f5f7',edu:'#f8f6f0',hos:'#fdf2f2',wood:'#dff1dc',grass:'#e7f5e3',farm:'#f5f9f1',sand:'#fbf6e8',water:'#c3e4f6',ww:'#abd6ee',rd:'#ffffff',rdc:'#ced4d9',mn:'#ffffff',mw:'#ffe2a8',mwc:'#f0c078',bld:'#e9ecef',bl:'#ccd2d8',lab:'#5b656d',halo:'#ffffff',rail:'#b4babf'};
+ :{bg:'#fdfcfa',res:'#fdfcfa',com:'#fff1ec',ind:'#f4f5f7',edu:'#fdf3d8',hos:'#fdf2f2',wood:'#c9ebbd',grass:'#d5f0c8',farm:'#f5f9f1',sand:'#fbf6e8',water:'#9fdbfa',ww:'#86cdf3',rd:'#ffffff',rdc:'#ced4d9',mn:'#ffffff',mw:'#ffd56e',mwc:'#f0b040',bld:'#efe9e2',bl:'#d8cdc1',lab:'#5b656d',halo:'#ffffff',rail:'#b4babf'};
  const cl=['get','class'],nm=['coalesce',['get','name:ko'],['get','name']],ln=['match',['geometry-type'],['LineString','MultiLineString'],true,false],o={source:'ofm'},rj={'line-cap':'round','line-join':'round'},F=['Noto Sans Medium'];
  const rf=['all',ln,['in',cl,['literal',['motorway','trunk','primary','secondary','tertiary','minor','service']]],['!=',['get','brunnel'],'tunnel']];
  const w=['interpolate',['exponential',1.4],['zoom'],8,['match',cl,['motorway','trunk'],1,'primary',.8,'secondary',.5,0],12,['match',cl,['motorway','trunk'],3,'primary',2.6,'secondary',2,'tertiary',1.6,'minor',.8,0],15,['match',cl,['motorway','trunk'],7,'primary',6,'secondary',5,'tertiary',4.4,'minor',3,'service',1.6,0],18,['match',cl,['motorway','trunk'],18,'primary',16,'secondary',14,'tertiary',12,'minor',9,'service',5,0]];
