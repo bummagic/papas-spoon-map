@@ -64,6 +64,21 @@ a.b{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border
 .empty{padding:28px 0}.empty p{margin:6px 0 14px}
 footer{padding-top:24px;font-size:13px;color:var(--dim)}
 
+/* 우리 동네 와주세요 */
+#tabs{flex:none;display:flex;gap:22px;padding:0 16px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+#tabs button{border:0;border-radius:0;background:none;padding:0 0 4px;color:var(--dim);font:400 19px "Do Hyeon","Gothic A1",sans-serif;border-bottom:3px solid transparent;margin-bottom:-1px}
+#tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
+#wish{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 14px calc(24px + env(safe-area-inset-bottom))}
+#wish>p{margin:0 0 12px}#ask-b{width:100%;background:var(--red);color:#fff;border:0;font-weight:800}
+.w{padding:14px 0;border-bottom:1px solid var(--line)}.w .f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.w .m{overflow-wrap:anywhere}
+.w .f button{font-weight:800;flex:none}.w .f button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--soy)}
+.st{font-weight:800;font-size:14px;color:var(--dim)}.st.go{color:var(--redt)}.st.ok{color:var(--grn)}
+#ask{border:0;padding:0;width:min(560px,100vw);max-width:none;max-height:92dvh;background:var(--bg);color:var(--ink);margin:auto auto 0;border-radius:16px 16px 0 0}#ask::backdrop{background:#0008}
+#ask form{padding:20px 16px calc(16px + env(safe-area-inset-bottom))}#ask h2{font-size:26px}#ask p{margin:4px 0 14px;color:var(--dim);font-size:15px}
+#ask label,#ask legend{display:block;font-weight:600;margin:12px 0 4px;padding:0}#ask input:not([type=checkbox]){width:100%}#ask fieldset{border:0;margin:0;padding:0}
+#reels{max-height:236px;overflow-y:auto;border:1px solid var(--line);border-radius:8px}#ask #reels label{display:flex;align-items:center;gap:10px;margin:0;padding:0 12px;min-height:44px;border-bottom:1px solid var(--line);font-weight:400}#ask #reels label:last-child{border:0}#reels input{min-height:0;width:20px;height:20px;accent-color:var(--red)}#reels span{margin-left:auto;color:var(--dim);font-size:14px}
+#ask .hp{position:absolute;left:-9999px}#ask #msg{color:var(--redt);font-weight:600;margin:12px 0 0}#ask .row{margin-top:16px}#send{flex:1;background:var(--red);border-color:var(--red);color:#fff;font-weight:800}#send:disabled{opacity:.6}
+
 /* 입맛 고르기 */
 #taste{border:0;padding:0;width:min(560px,100vw);max-width:none;max-height:92dvh;background:var(--bg);color:var(--ink);margin:auto auto 0;border-radius:16px 16px 0 0}
 #taste::backdrop{background:#0008}
@@ -93,7 +108,7 @@ footer{padding-top:24px;font-size:13px;color:var(--dim)}
 #grip{display:none}#bar,#scroll{padding-inline:18px}.s.on{margin-inline:-18px;padding-inline:18px}
 .s>button:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .maplibregl-ctrl-top-right{top:0}.maplibregl-ctrl-bottom-right{bottom:0}
-#taste{margin:auto;border-radius:16px}}
+#taste,#ask{margin:auto;border-radius:16px}#tabs,#wish{padding-inline:18px}}
 @media(max-width:859px){#mapbox{position:absolute!important;inset:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -103,6 +118,7 @@ footer{padding-top:24px;font-size:13px;color:var(--dim)}
 <div id="mapbox" style="position:relative"><div id="map" aria-label="맛집 지도"></div><div id="kinds" role="group" aria-label="지도에 보일 곳"></div></div>
 <section id="list" aria-label="맛집 목록">
 <button id="grip" aria-label="목록 넓히기"><svg viewBox="0 0 78 14" aria-hidden="true"><ellipse cx="12" cy="7" rx="11" ry="6.500" fill="#93a1a8"/><ellipse cx="11" cy="6.500" rx="7.500" ry="4" fill="#c3ced3"/><path d="M22 7h50" stroke="#93a1a8" stroke-width="3.500" stroke-linecap="round"/><path d="M58 7h15" stroke="#93a1a8" stroke-width="6" stroke-linecap="round"/></svg></button>
+<div id="tabs" role="group" aria-label="메뉴" hidden><button id="tb1" aria-pressed="true">맛집 목록</button><button id="tb2" aria-pressed="false">우리 동네 와주세요</button></div>
 <div id="bar">
 <input id="q" type="search" placeholder="가게나 메뉴 검색" aria-label="가게나 메뉴 검색" enterkeyhint="search">
 <select id="region" aria-label="지역"><option value="">전체 지역</option><option>전주·완주</option><option>익산</option><option>춘천</option><option>제주</option></select>
@@ -111,6 +127,7 @@ footer{padding-top:24px;font-size:13px;color:var(--dim)}
 </div>
 <div id="scroll"><p id="sum" aria-live="polite"></p><div id="rows"></div>
 <footer>거리는 직선거리예요. 영업시간은 2026년 12월 25일에 확인한 내용이라 가기 전에 다시 확인해 주세요. 출처마다 다른 곳은 겹치는 시간만 적었어요.</footer></div>
+<div id="wish" hidden><p>아빠수저가 가봤으면 하는 집을 알려주세요. 매달 한 곳을 골라 직접 가요.</p><button id="ask-b">가게 신청하기</button><div id="wl" aria-live="polite"></div></div>
 </section></div></div>
 <dialog id="taste" aria-labelledby="th"><form method="dialog">
 <h2 id="th">내 입맛 정하기</h2>
@@ -118,6 +135,19 @@ footer{padding-top:24px;font-size:13px;color:var(--dim)}
 <div id="mode" role="group" aria-label="고르기 방식"><button type="button" id="m1" data-v="1">좋아하는 메뉴</button><button type="button" id="m-1" data-v="-1">싫어하는 메뉴</button></div>
 <div id="tags"></div>
 <div class="row"><button type="button" id="reset">모두 지우기</button><button id="done">이대로 보기</button></div>
+</form></dialog>
+<dialog id="ask" aria-labelledby="ah"><form novalidate>
+<h2 id="ah">가게 신청하기</h2><p>아빠수저 릴스 5개에 댓글을 남기면 한 곳을 신청할 수 있어요.</p>
+<label for="a-area">지역</label><input id="a-area" maxlength="30" placeholder="예: 전주 효자동">
+<label for="a-shop">가게 이름</label><input id="a-shop" maxlength="40">
+<label for="a-menu">추천 메뉴 (안 적어도 돼요)</label><input id="a-menu" maxlength="30">
+<label for="a-why">가봐야 하는 이유 (안 적어도 돼요)</label><input id="a-why" maxlength="120">
+<label for="a-ig">내 인스타 아이디</label><input id="a-ig" maxlength="31" autocapitalize="none" autocomplete="off" spellcheck="false">
+<fieldset><legend>댓글 단 릴스 5개 고르기 <span id="cnt">0/5</span></legend><div id="reels"></div></fieldset>
+<input class="hp" id="a-site" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p style="margin:12px 0 0">아이디는 댓글을 확인할 때만 쓰고, 게시판에는 앞 두 글자만 보여요. 아빠수저가 확인한 뒤에 게시판에 올라가요.</p>
+<p id="msg" role="alert" hidden></p>
+<div class="row"><button type="button" id="a-x">닫기</button><button id="send">신청하기</button></div>
 </form></dialog>
 <script src="lib/maplibre-gl-csp.js"></script><script src="https://bummagic.github.io/bummap/vwkey.js"></script>
 <script>{
@@ -233,7 +263,7 @@ function draw(fit){save();const[r,hid]=pick(),f=from();if(!r.some(s=>s.i===open)
  if(me){me.remove();me=null}if(f){const e=document.createElement('div');e.className='me';me=new maplibregl.Marker({element:e}).setLngLat([f[1],f[0]]).addTo(map)}
  if(first){first=0;if(S.region==='전주·완주'&&!f&&!S.q){map.jumpTo({center:[127.1065,35.8135],zoom:phone()?13.3:14.1});map.panBy([0,cover()/2],{duration:0});return}}
  if(fit&&r.length){let p=r;if(S.region)p=r.filter(s=>!/대둔산|남이섬/.test(s.n));if(f&&!S.radius)p=r.slice().sort((a,b)=>a.d-b.d).slice(0,14);const B=new maplibregl.LngLatBounds();p.forEach(s=>B.extend([s.p[1],s.p[0]]));if(f)B.extend([f[1],f[0]]);map.fitBounds(B,{padding:{top:phone()?120:70,bottom:cover()+20,left:34,right:phone()?56:60},maxZoom:15,duration:0})}}
-const phone=()=>innerWidth<860,H=()=>$('stage').clientHeight,snap=()=>[$('grip').offsetHeight+$('bar').offsetHeight+42,Math.round(H()*.5),H()-12];
+const phone=()=>innerWidth<860,H=()=>$('stage').clientHeight,snap=()=>[$('grip').offsetHeight+$('tabs').offsetHeight+($('bar').offsetHeight||60)+42,Math.round(H()*.5),H()-12];
 let lvl=1;const cover=()=>phone()?Math.min(snap()[Math.min(lvl,1)],H()-160):0;
 function sheet(n){lvl=n;document.documentElement.style.setProperty('--sh',phone()?snap()[n]+'px':'0px');$('grip').setAttribute('aria-label',n===2?'목록 줄이기':'목록 넓히기')}
 {let y0,h0,mv;const g=$('grip');g.onpointerdown=e=>{y0=e.clientY;h0=$('list').offsetHeight;mv=0;g.setPointerCapture(e.pointerId)};
@@ -316,5 +346,23 @@ $('origin').onchange=e=>{const v=e.target.value;picking=false;map&&(map.getCanva
  if(v==='gps'){say('위치를 찾는 중이에요.');navigator.geolocation.getCurrentPosition(p=>{S.origin='gps';S.pt=[p.coords.latitude,p.coords.longitude];S.region='';$('region').value='';draw(true)},()=>{$('origin').value=S.origin='';draw();say('위치를 가져오지 못했어요. 지도에서 찍거나 목록에서 골라 주세요.')});return}
  S.origin=v;if(!v)S.radius=$('radius').value='';else{S.region=v==='ist'?'익산':v==='cst'?'춘천':v==='air'?'제주':'전주·완주';$('region').value=S.region}draw(true)};
 $('rows').onclick=e=>{if(e.target.id==='clr'){S.region=S.radius=S.q='';S.k={1:1,2:1,3:1};kinds();$('region').value=$('radius').value=$('q').value='';draw(true);return}const b=e.target.closest('button[data-i]');if(b)sel(+b.dataset.i)};
+// ── 우리 동네 와주세요: 저장은 구글 시트(board/Code.gs). 주소가 비어 있으면 메뉴를 숨긴다
+const API='https://script.google.com/macros/s/AKfycbxacn_x-a3icrRK1RrWBBsm6WDuYjJoahN6QPXVPYPOfUQm-P6DISosyaSnKkZH5t1WeA/exec';
+if(API){let W=null,dev,mine={};try{dev=localStorage.getItem('appasuzeo-dev');if(!dev)localStorage.setItem('appasuzeo-dev',dev=crypto.randomUUID());mine=JSON.parse(localStorage.getItem('appasuzeo-me')||'{}')}catch(e){dev=dev||crypto.randomUUID()}
+ $('tabs').hidden=false;
+ const post=o=>fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json()),ST={'공개':['신청 받는 중',''],'갈 예정':['아빠수저가 갈 예정이에요','go'],'다녀옴':['아빠수저가 다녀왔어요','ok']};
+ const wl=()=>{$('wl').innerHTML=W===null?'<p class="empty">불러오는 중이에요.</p>':W===0?'<div class="empty"><h3>게시판을 불러오지 못했어요</h3><p>인터넷 연결을 확인하고 다시 눌러 주세요.</p><button data-re>다시 불러오기</button></div>':W.map(w=>`<article class="w"><div class="l"><h3>${esc(w.shop)}</h3><i></i><span class="d">${w.n+1}명</span></div><span class="m">${esc([w.area,w.menu].filter(Boolean).join(', '))}</span>${w.why?`<span class="m">${esc(w.why)}</span>`:''}<span class="m">${esc(w.who)} 님 신청</span><div class="f"><span class="st ${(ST[w.st]||ST['공개'])[1]}">${(ST[w.st]||ST['공개'])[0]}</span>${w.st==='다녀옴'?w.url?`<a class="b v" target="_blank" rel="noopener" href="${esc(w.url)}">영상 보기</a>`:'':`<button data-w="${esc(w.id)}" aria-pressed="${!!mine[w.id]}">${mine[w.id]?'추천했어요':'저도요'}</button>`}</div></article>`).join('')||'<div class="empty"><h3>아직 신청이 없어요</h3><p>첫 번째로 가게를 알려주세요.</p></div>'};
+ const load=()=>{wl();fetch(API).then(r=>r.json()).then(j=>{const o={'갈 예정':0,'공개':1,'다녀옴':2};W=j.list.sort((a,b)=>o[a.st]-o[b.st]||b.n-a.n)}).catch(()=>{W=W||0}).finally(wl)};
+ const tab=n=>{$('tb1').setAttribute('aria-pressed',n===1);$('tb2').setAttribute('aria-pressed',n===2);$('bar').hidden=$('scroll').hidden=n===2;$('wish').hidden=n===1;if(n===2)load();sheet(n===2?2:1)};
+ $('tb1').onclick=()=>tab(1);$('tb2').onclick=()=>tab(2);
+ $('wl').onclick=async e=>{if(e.target.closest('[data-re]')){W=null;load();return}const b=e.target.closest('[data-w]');if(!b||mine[b.dataset.w]||b.disabled)return;const w=W.find(x=>x.id===b.dataset.w);b.disabled=true;b.textContent='보내는 중';try{const j=await post({type:'me',id:w.id,dev});if(!j.ok)throw 0;w.n=j.n;mine[w.id]=1;try{localStorage.setItem('appasuzeo-me',JSON.stringify(mine))}catch(e){}wl()}catch(x){b.disabled=false;b.textContent='다시 눌러 주세요'}};
+ const seen=new Set();$('reels').innerHTML=A.flatMap(s=>s.v.map(v=>[s.n,v])).filter(([,v])=>!seen.has(v[1])&&seen.add(v[1])).map(([n,v])=>`<label><input type="checkbox" value="${v[1]}">${esc(n)}<span>${v[0]}</span></label>`).join('');
+ const pk=()=>[...$('reels').querySelectorAll(':checked')].map(x=>x.value),msg=t=>{$('msg').hidden=!t;$('msg').textContent=t||'';if(t)$('msg').scrollIntoView({block:'nearest'})};
+ $('reels').onchange=e=>{if(pk().length>5){e.target.checked=false;msg('릴스는 5개까지만 고를 수 있어요.')}else msg();$('cnt').textContent=pk().length+'/5'};
+ $('ask-b').onclick=()=>{msg();$('ask').showModal()};$('a-x').onclick=()=>$('ask').close();
+ $('ask').querySelector('form').onsubmit=async e=>{e.preventDefault();const g=k=>$('a-'+k).value.trim(),o={type:'new',area:g('area'),shop:g('shop'),menu:g('menu'),why:g('why'),ig:g('ig'),site:g('site'),reels:pk()};
+  if(!o.area||!o.shop){msg('지역과 가게 이름을 적어 주세요.');return}if(!/^@?[a-zA-Z0-9._]{1,30}$/.test(o.ig)){msg('인스타 아이디를 확인해 주세요. 영어, 숫자, 점, 밑줄만 쓸 수 있어요.');return}if(o.reels.length!==5){msg('댓글 단 릴스를 5개 골라 주세요.');return}
+  msg();$('send').disabled=true;$('send').textContent='보내는 중';let j;try{j=await post(o)}catch(x){j={ok:0,msg:'보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}}$('send').disabled=false;$('send').textContent='신청하기';
+  if(!j.ok){msg(j.msg);return}e.target.reset();$('cnt').textContent='0/5';$('ask').close();$('wl').insertAdjacentHTML('afterbegin','<p class="empty"><b>신청했어요.</b> 아빠수저가 댓글을 확인하면 여기에 올라와요.</p>')}}
 start();
 }</script></body></html>
