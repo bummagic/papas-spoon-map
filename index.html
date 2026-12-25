@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="ko" data-theme="light"><head><meta charset="utf-8">
 <title>아빠수저 맛집 지도</title>
-<meta name="description" content="오늘 뭐 먹지? 음식 장르를 고르거나 숟가락을 돌려 보세요. 아빠수저가 직접 다녀온 맛집을 지도에서 보여드려요.">
+<meta name="description" content="오늘 뭐 먹지? 먹고 싶은 음식을 고르면 아빠수저가 다녀온 집과 구글 인기 맛집을 지도에서 보여드려요.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffca28">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
 @font-face{font-family:"Bagel Fat One";src:url(fonts/bagel-fat-one.woff2) format("woff2");font-display:swap}
-/* 단무지 노랑 바탕, 스텐 밥상, 고춧가루 빨강, 김 검정 */
-:root{color-scheme:light;--yel:#ffca28;--red:#e0301e;--redt:#c4210f;--gim:#1d1b16;--sten:#eef1f2;--sten2:#cdd5d8;--bg:#fff;--soft:#f3f5f6;--line:#e2e7e9;--dim:#5c666b;--blu:#1c5fc4;--grn:#187a45;--sh:0px;--ease:cubic-bezier(.2,.8,.2,1)}
+/* 흰 바탕에 음식별 파스텔. 버튼은 토마토, 강조는 레몬, 글자는 갈색 */
+:root{color-scheme:light;--yel:#ffdf5d;--lem:#fff6d2;--red:#ee4b2f;--redt:#c93a20;--gim:#43291c;--sten:#f3fbff;--sten2:#cfe9f6;--bg:#fff;--soft:#f7f6f3;--line:#ece7e0;--dim:#74625a;--blu:#1b66d1;--grn:#187a45;--sh:0px;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{background:var(--yel);color:var(--gim);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow:hidden}
+body{background:#fff;color:var(--gim);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow:hidden}
 h1,h2,h3,p{margin:0}h1,h2,.fat{font-family:"Bagel Fat One","Pretendard Variable",sans-serif;font-weight:400;line-height:1.15;letter-spacing:0}
 button,select,input{font:inherit;letter-spacing:inherit;color:inherit;min-height:44px;border:0;background:var(--soft);border-radius:12px;padding:0 14px}
 button{cursor:pointer;font-weight:600}
@@ -21,42 +21,48 @@ button{cursor:pointer;font-weight:600}
 .dish{display:block;width:100%;height:100%}
 
 /* 첫 화면: 밥상 */
-#home{position:fixed;inset:0;z-index:20;background:var(--yel);overflow-y:auto;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 18px calc(10px + env(safe-area-inset-bottom));transition:transform .38s var(--ease),visibility 0s .38s;transform:translateY(-102%);visibility:hidden}
+#home{position:fixed;inset:0;z-index:20;background:#fff;overflow-y:auto;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 18px calc(10px + env(safe-area-inset-bottom));transition:transform .38s var(--ease),visibility 0s .38s;transform:translateY(-102%);visibility:hidden}
 .home #home{transform:none;visibility:visible;transition:transform .38s var(--ease)}
 #home>*{width:100%;max-width:1080px;margin-inline:auto}
 .top{display:flex;align-items:center;justify-content:space-between;flex:none}
 .top h1{font-size:19px}
-.top button,#bk,#tb-v{background:var(--gim);color:#fff}
+.top button{background:var(--lem)}#bk{background:#fff}
 .top button{padding:0 16px;border-radius:22px;font-size:15px}
 #mid{flex:1;display:grid;align-content:center;gap:12px;padding:12px 0}
 #say{font-size:clamp(25px,7.6vw,56px);white-space:nowrap}
-#say select{font:inherit;min-height:0;background:none;border-radius:0;padding:0 1.05em 0 0;border-bottom:4px solid var(--gim);appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1b16' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") right center/.7em no-repeat;max-width:100%}
+#say select{font:inherit;min-height:0;background:none;border-radius:0;padding:0 1.05em 0 0;border-bottom:6px solid var(--yel);appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ee4b2f' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") right center/.7em no-repeat;max-width:100%}
 #say option{font:16px sans-serif}
 #pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#pick button{position:relative;display:flex;align-items:center;gap:6px;min-height:72px;padding:2px 10px 2px 6px;border-radius:18px;background:#ffd95e;text-align:left;font-weight:700;font-size:clamp(15px,4.2vw,17px);line-height:1.2;white-space:nowrap}
+#pick button{position:relative;display:flex;align-items:center;gap:6px;min-height:72px;padding:2px 10px 2px 6px;border-radius:20px;background:var(--t);text-align:left;font-weight:700;font-size:clamp(15px,4.2vw,17px);line-height:1.2;white-space:nowrap}
 #pick .dish{width:64px;height:64px;margin-right:-2px;flex:none;transition:rotate .2s var(--ease),scale .2s var(--ease)}#pick button:hover:not(:disabled) .dish{rotate:-6deg}
-#pick button::after{content:"";margin-left:auto;flex:none;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2.500px #1d1b1659}
-#pick button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 3px var(--gim)}#pick button[aria-pressed=true] .dish{scale:1.1}
+#pick button::after{content:"";margin-left:auto;flex:none;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px #43291c40;background:#ffffffb3}
+#pick button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--red)}#pick button[aria-pressed=true] .dish{scale:1.1}
 #pick button[aria-pressed=true]::after{box-shadow:none;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4 8-9'/%3E%3C/svg%3E")}
-#pick button:disabled{background:none;box-shadow:inset 0 0 0 2px #1d1b1626;cursor:default;font-weight:500;color:#5a4a10}#pick button:disabled .dish{opacity:.28;filter:grayscale(1)}#pick button:disabled::after{display:none}
-.big{font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:20px;min-height:54px;padding:0 28px;border-radius:27px;background:var(--red);color:#fff;box-shadow:0 5px 0 #97180b;transition:translate .1s,box-shadow .1s}.big:active{translate:0 4px;box-shadow:0 1px 0 #97180b}.big:disabled{opacity:.7}
-#gm-b{display:flex;align-items:center;gap:10px;background:var(--gim);color:#fff;border-radius:18px;min-height:60px;padding:0 16px 0 8px;text-align:left;font-size:16px;font-weight:700;margin-top:4px}#gm-b img{width:52px;height:52px}#gm-b span{flex:1}
+#pick button:disabled{background:none;box-shadow:inset 0 0 0 2px var(--line);cursor:default;font-weight:500;color:var(--dim)}#pick button:disabled .dish{opacity:.28;filter:grayscale(1)}#pick button:disabled::after{display:none}
+.big{font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:20px;min-height:54px;padding:0 28px;border-radius:27px;background:var(--red);color:#fff;box-shadow:0 4px 0 #c23418;transition:translate .1s,box-shadow .1s}.big:active{translate:0 4px;box-shadow:0 1px 0 #c23418}.big:disabled{opacity:.7}
+#gm-b{display:flex;align-items:center;gap:10px;background:var(--yel);border-radius:27px;min-height:60px;padding:0 16px 0 8px;text-align:left;font-size:16px;font-weight:700;margin-top:4px}#gm-b img{width:52px;height:52px}#gm-b span{flex:1}
+
+/* 누가 고른 집인지: 아빠수저 / 구글 */
+.src{display:grid;grid-template-columns:1fr 1fr;gap:8px}.src button{display:flex;align-items:center;gap:7px;padding:0 10px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);color:var(--dim);font-size:clamp(13px,3.7vw,15px);white-space:nowrap}.src button::before{content:"";width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--c);flex:none}
+.src button[aria-pressed=true]{color:var(--gim);box-shadow:inset 0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 7%,#fff);font-weight:700}.src button[aria-pressed=true]::before{background:var(--c)}.src b{margin-left:auto;font-weight:700}
+#bar .src{grid-column:1/-1}.g{padding:18px 0 4px}.g h2{font-size:20px;display:flex;align-items:center;gap:8px}.g h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}.g p{color:var(--dim);font-size:14px}
+.goo{color:var(--blu);font-weight:700}
 
 /* 메뉴 정하기 게임 */
-#play{position:fixed;inset:0;z-index:15;background:var(--yel);overflow-y:auto;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
+#play{position:fixed;inset:0;z-index:15;background:#fff;overflow-y:auto;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
 #play>*{width:100%;max-width:640px;margin-inline:auto}
 #play .top{justify-content:flex-start;gap:12px}#play .top h2{font-size:22px}
 #play .top button{width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%}#play .top svg{width:24px;height:24px}
-#gt{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#ffd95e;border-radius:16px;padding:4px;margin-top:14px;flex:none}#gt button{background:none;padding:0 4px;font-size:15px}#gt button[aria-pressed=true]{background:var(--gim);color:#fff}
+#gt{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--lem);border-radius:16px;padding:4px;margin-top:14px;flex:none}#gt button{background:none;padding:0 4px;font-size:15px}#gt button[aria-pressed=true]{background:var(--yel);font-weight:700}
 #stage{flex:1;display:grid;justify-items:center;align-content:center;gap:18px;padding:16px 0;text-align:center}#stage>p{font-weight:600}
-#vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}#vs button{display:grid;justify-items:center;gap:2px;padding:14px 6px 20px;border-radius:26px;background:#fff;font:400 25px "Bagel Fat One",sans-serif;transition:scale .15s var(--ease)}#vs button:hover{scale:1.03}#vs button:active{scale:.96}#vs .dish{width:min(100%,210px);height:auto;aspect-ratio:1}
+#vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}#vs button{display:grid;justify-items:center;gap:2px;padding:14px 6px 20px;border-radius:26px;background:var(--t);font:400 25px "Bagel Fat One",sans-serif;transition:scale .15s var(--ease)}#vs button:hover{scale:1.03}#vs button:active{scale:.96}#vs .dish{width:min(100%,210px);height:auto;aspect-ratio:1}
 #cup{position:relative;width:min(100%,340px);height:min(56dvh,380px);overflow:hidden}
-#cup button{position:absolute;bottom:0;left:calc(17% + var(--i)*13.5%);width:12%;height:78%;padding:0;border-radius:10px 10px 0 0;background:linear-gradient(90deg,#a81f10,#e0301e 45%,#c4210f);box-shadow:inset 0 0 0 3px #2b1a14;rotate:calc((var(--i) - 2)*4deg);transform-origin:50% 100%;transition:translate .5s var(--ease),filter .15s}#cup button::before{content:"";position:absolute;inset:3px 3px auto;height:26px;background:#ffca28;border-radius:7px 7px 0 0;border-bottom:3px solid #2b1a14}
+#cup button{position:absolute;bottom:0;left:calc(17% + var(--i)*13.5%);width:12%;height:78%;padding:0;border-radius:10px 10px 0 0;background:linear-gradient(90deg,#ff7a5c,#ff8f73 45%,#f26a4b);box-shadow:inset 0 0 0 3px #8a5436;rotate:calc((var(--i) - 2)*4deg);transform-origin:50% 100%;transition:translate .5s var(--ease),filter .15s}#cup button::before{content:"";position:absolute;inset:3px 3px auto;height:26px;background:var(--yel);border-radius:7px 7px 0 0;border-bottom:3px solid #8a5436}
 #cup button:hover:not(:disabled){translate:0 -10px}#cup button.up{translate:0 -22%}#cup button:focus-visible{outline-offset:-6px;outline-color:#fff}
-#cup div{position:absolute;inset:52% 8% 0;border-radius:14px 14px 40px 40px;border:5px solid #2b1a14;background:linear-gradient(90deg,#fff 6%,#d5dde0 14%,#d5dde0 70%,#9fadb3);pointer-events:none;display:grid;place-items:center;font:400 26px "Bagel Fat One",sans-serif}
-#win .dish{width:min(62vw,250px);height:auto;aspect-ratio:1}#win{display:grid;justify-items:center;gap:6px}#win h3{font:400 clamp(30px,9vw,44px)/1.15 "Bagel Fat One",sans-serif}#win p{max-width:26em}#win .row{justify-content:center;margin-top:14px}#win .row button:not(.big){background:#ffd95e;min-height:54px;border-radius:27px;padding:0 22px}
+#cup div{position:absolute;inset:52% 8% 0;border-radius:14px 14px 40px 40px;border:5px solid #8a5436;background:linear-gradient(90deg,#fff 6%,#dff2fb 16%,#dff2fb 72%,#bfe2f2);pointer-events:none;display:grid;place-items:center;font:400 26px "Bagel Fat One",sans-serif}
+#win .dish{width:min(62vw,250px);height:auto;aspect-ratio:1}#win{display:grid;justify-items:center;gap:6px}#win h3{font:400 clamp(30px,9vw,44px)/1.15 "Bagel Fat One",sans-serif}#win p{max-width:26em}#win .row{justify-content:center;margin-top:14px}#win .row button:not(.big){background:var(--lem);min-height:54px;border-radius:27px;padding:0 22px}
 #table .p .dish{overflow:visible}
-#table{position:relative;width:min(100%,56dvh,520px);aspect-ratio:1;border-radius:50%;background:var(--sten);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 9px var(--sten2),0 10px 0 #d9a100}
+#table{position:relative;width:min(100%,56dvh,520px);aspect-ratio:1;border-radius:50%;background:var(--sten);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 9px var(--sten2),0 8px 0 #bfe2f2}
 #table .p{position:absolute;width:23%;translate:-50% -50%;padding:0;min-height:0;background:none;border-radius:16px;display:grid;justify-items:center;gap:1px;font-size:clamp(12.500px,3.6vw,16px);font-weight:700;line-height:1.2;white-space:nowrap;transition:scale .2s var(--ease)}
 #table .p .dish{width:100%;height:auto;aspect-ratio:1;margin:-8% 0 -12%}#table .p.no .dish{opacity:.28;filter:grayscale(1)}
 #table .p.hit{scale:1.25}
@@ -64,9 +70,8 @@ button{cursor:pointer;font-weight:600}
 #sp{position:absolute;inset:31%;background:none;padding:0;border-radius:50%;min-height:0}
 #sp svg{width:100%;height:100%;display:block;overflow:visible;transform:rotate(var(--r,-38deg));filter:drop-shadow(0 4px 0 #0002)}
 #sp.go svg{transition:transform 2.3s cubic-bezier(.12,.7,.1,1)}
-#more{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:3px solid var(--gim)}
-#more button{background:none;border-radius:0;padding:12px 4px 8px;font-weight:700;font-size:15px;line-height:1.3}
-#more button+button{border-left:3px solid var(--gim)}
+#more{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+#more button{background:var(--soft);border-radius:16px;padding:10px 4px;font-weight:700;font-size:15px;line-height:1.3}
 #more button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 
 /* 결과: 지도 + 목록 */
@@ -93,19 +98,19 @@ button{cursor:pointer;font-weight:600}
 .x p{margin:2px 0 10px;max-width:60ch}.x dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0 0 14px;font-size:15px}.x dt{color:var(--dim)}.x dd{margin:0}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 a.b{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:23px;background:#fff;color:inherit;text-decoration:none;font-weight:700;font-size:15px}a.b.v{background:var(--red);color:#fff}
-.chk{color:var(--dim);font-size:14px}.empty{padding:24px 0}.empty h3{font-size:19px}.empty p{margin:4px 0 14px;color:var(--dim)}.empty button,#clr{background:var(--gim);color:#fff}
+.chk{color:var(--dim);font-size:14px}.empty{padding:24px 0}.empty h3{font-size:19px}.empty p{margin:4px 0 14px;color:var(--dim)}.empty button,#clr{background:var(--yel)}
 footer{padding-top:22px;font-size:13px;color:var(--dim)}
 #wish>p{margin:0 0 12px}#ask-b{width:100%;min-height:52px;background:var(--red);color:#fff;font-weight:700;border-radius:26px}
 .w{padding:16px 0;border-bottom:1px solid var(--line)}.w .l{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.w h3{font-size:18px}.w .d{font-weight:700;color:var(--redt);font-size:15px;white-space:nowrap}.w .m{overflow-wrap:anywhere}
 .w .f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.w .f button{font-weight:700;flex:none;border-radius:22px;padding:0 18px}.w .f button[aria-pressed=true]{background:var(--yel)}
 .st{font-weight:600;font-size:14px;color:var(--dim)}.st.go{color:var(--redt)}.st.ok{color:var(--grn)}
 
-dialog{border:0;padding:0;width:min(560px,100vw);max-width:none;max-height:92dvh;background:var(--bg);color:var(--gim);margin:auto auto 0;border-radius:22px 22px 0 0}dialog::backdrop{background:#1d1b16a6}
+dialog{border:0;padding:0;width:min(560px,100vw);max-width:none;max-height:92dvh;background:var(--bg);color:var(--gim);margin:auto auto 0;border-radius:22px 22px 0 0}dialog::backdrop{background:#43291c66}
 dialog form{padding:22px 18px calc(18px + env(safe-area-inset-bottom))}dialog h2{font-size:28px}dialog p{margin:6px 0 16px;color:var(--dim);font-size:15px}dialog .row{margin-top:20px}
 #mode{display:grid;grid-template-columns:1fr 1fr;margin-bottom:16px;background:var(--soft);border-radius:14px;padding:4px}#mode button{background:none;color:var(--dim)}
 #mode button[aria-pressed=true]{color:#fff;background:var(--red);font-weight:700}#mode #m1[aria-pressed=true]{background:var(--yel);color:var(--gim)}
 #tags{display:flex;flex-wrap:wrap;gap:8px}#tags button{border-radius:22px}#tags .y{background:var(--yel);font-weight:700}#tags .n{color:var(--dim);text-decoration:line-through 2px var(--red)}
-#done,#send{flex:1;background:var(--gim);color:#fff;font-weight:700}#send{background:var(--red)}#send:disabled{opacity:.6}
+#done,#send{flex:1;background:var(--red);color:#fff;font-weight:700}#send{background:var(--red)}#send:disabled{opacity:.6}
 #ask label,#ask legend{display:block;font-weight:600;margin:14px 0 5px;padding:0}#ask input:not([type=checkbox]){width:100%}#ask fieldset{border:0;margin:0;padding:0}
 #reels{max-height:236px;overflow-y:auto;background:var(--soft);border-radius:14px}#ask #reels label{display:flex;align-items:center;gap:10px;margin:0;padding:0 14px;min-height:46px;border-bottom:1px solid var(--line);font-weight:500}#ask #reels label:last-child{border:0}#reels input{min-height:0;width:20px;height:20px;accent-color:var(--red)}#reels span{margin-left:auto;color:var(--dim);font-size:14px}
 #ask .hp{position:absolute;left:-9999px}#ask #msg{color:var(--redt);font-weight:600;margin:12px 0 0}
@@ -122,7 +127,7 @@ dialog form{padding:22px 18px calc(18px + env(safe-area-inset-bottom))}dialog h2
 .maplibregl-ctrl-attrib a{color:inherit}.maplibregl-ctrl-top-right{top:calc(62px + env(safe-area-inset-top))}.maplibregl-ctrl-bottom-right{bottom:var(--sh);transition:bottom .26s var(--ease)}
 
 @media(min-width:860px){
-#home{padding-inline:40px}#mid{grid-template-columns:1fr 1fr;gap:20px 16px}#say,#pick{grid-column:1/-1}#pick{grid-template-columns:repeat(4,1fr);gap:14px}#pick button{flex-direction:column;justify-content:center;gap:0;padding:8px 8px 16px;border-radius:26px;font-size:20px}#pick .dish{width:min(100%,22dvh);height:auto;aspect-ratio:1}#pick button::after{position:absolute;top:14px;right:14px;width:30px;height:30px}#see{font-size:24px;min-height:68px;border-radius:34px}#gm-b{margin:0;min-height:68px;border-radius:34px;font-size:18px;padding-inline:20px}
+#home{padding-inline:40px}#mid{grid-template-columns:1fr 1fr;gap:20px 16px}#say,#pick,#mid>.src{grid-column:1/-1}#mid>.src{grid-template-columns:repeat(2,minmax(0,270px))}#pick{grid-template-columns:repeat(4,1fr);gap:14px}#pick button{flex-direction:column;justify-content:center;gap:0;padding:8px 8px 16px;border-radius:26px;font-size:20px}#pick .dish{width:min(100%,17dvh);height:auto;aspect-ratio:1}#pick button::after{position:absolute;top:14px;right:14px;width:30px;height:30px}#see{font-size:24px;min-height:68px;border-radius:34px}#gm-b{margin:0;min-height:68px;border-radius:34px;font-size:18px;padding-inline:20px}
 #list{top:0;width:420px;right:auto;height:auto;border-radius:0;padding-top:18px;box-shadow:none;border-right:1px solid var(--line)}#grip{display:none}#mapbox{left:420px}#nav{left:420px;top:14px;padding-inline:14px}
 .s>button:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.maplibregl-ctrl-top-right{top:66px}.maplibregl-ctrl-bottom-right{bottom:0}
 dialog{margin:auto;border-radius:22px}}
@@ -132,10 +137,11 @@ dialog{margin:auto;border-radius:22px}}
 <main id="home">
 <div class="top"><h1>아빠수저 맛집 지도</h1><button data-taste>내 입맛</button></div>
 <div id="mid"><h2 id="say"><select id="hr" aria-label="지역"><option>전주·완주</option><option>익산</option><option>춘천</option><option>제주</option><option value="">전국</option></select>에서 뭐 먹지?</h2>
+<div class="src" role="group" aria-label="누가 고른 집"></div>
 <div id="pick" role="group" aria-label="음식 장르, 여러 개 고를 수 있어요"></div>
 <button id="see" class="big"></button>
 <button id="gm-b"><img src="img/cup.webp" alt="" width="52" height="52"><span>못 고르겠으면 메뉴 정하기 게임</span></button></div>
-<nav id="more" aria-label="다른 곳 보기"><button data-go="2">후기 많은 집</button><button data-go="3">관광지</button><button id="h-wish" data-go="4" hidden>우리 동네 와주세요</button></nav>
+<nav id="more" aria-label="다른 곳 보기"><button data-go="3">관광지</button><button id="h-wish" data-go="4" hidden>우리 동네 와주세요</button></nav>
 </main>
 <section id="play" aria-labelledby="gh" hidden>
 <div class="top"><button id="pb" aria-label="첫 화면으로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="gh" tabindex="-1" style="outline:0">메뉴 정하기 게임</h2></div>
@@ -149,6 +155,7 @@ dialog{margin:auto;border-radius:22px}}
 <div id="hd"><h2 id="tt" tabindex="-1"></h2><p id="sub"></p></div>
 <div id="bar">
 <input id="q" type="search" placeholder="가게나 메뉴 검색" aria-label="가게나 메뉴 검색" enterkeyhint="search">
+<div class="src" role="group" aria-label="누가 고른 집"></div>
 <select id="region" aria-label="지역"><option value="">전체 지역</option><option>전주·완주</option><option>익산</option><option>춘천</option><option>제주</option></select>
 <select id="origin" aria-label="기준 위치"></select>
 <select id="radius" aria-label="거리" hidden><option value="">거리 전체</option><option value="1">1km 안</option><option value="3">3km 안</option><option value="5">5km 안</option><option value="10">10km 안</option></select>
@@ -180,7 +187,7 @@ dialog{margin:auto;border-radius:22px}}
 <script src="lib/maplibre-gl-csp.js"></script><script src="https://bummagic.github.io/bummap/vwkey.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const TAGS=['국밥·탕','콩나물국밥','순대·내장','해장국','라멘','우동·국수','막국수','짬뽕·중식','태국·아시아','김밥','순두부·두부','버섯·전골','족발','치킨','돈까스','소갈비·고기','삼계탕','흑염소','새우·생선회','비빔밥','닭갈비','흑돼지','빵','카페·브런치'];const KD={1:['아빠수저가 다녀온 곳','#e0301e'],2:['후기 많은 집','#2468d0'],3:['관광지','#1c8a4e']};
+const TAGS=['초밥','떡볶이','국밥·탕','콩나물국밥','순대·내장','해장국','라멘','우동·국수','막국수','짬뽕·중식','태국·아시아','김밥','순두부·두부','버섯·전골','족발','치킨','돈까스','소갈비·고기','삼계탕','흑염소','새우·생선회','비빔밥','닭갈비','흑돼지','빵','카페·브런치'];const KD={1:['아빠수저가 다녀온 곳','#ee4b2f'],2:['구글 인기 맛집','#1b66d1'],3:['관광지','#1c8a4e']};
 // 이름, 지역, 주소, 위도, 경도, 메뉴, 한 줄, 영업시간, 휴무, 릴스[날짜,주소], 확인할 점
 const A=[
 ['연와미당','전주·완주','전주 완산구 백제대로 128',35.80451,127.12419,['국밥·탕','소갈비·고기'],'젓가락으로 쏙 발라지는 갈비탕. 룸이 많고 유아의자도 있어 가족모임에 좋아요.','08:00~21:30 (16:30~17:30 쉼)','연중무휴',[['12.12','Dg2Ua4fSlV8']]],
@@ -214,7 +221,34 @@ const A=[
 ['밭디','제주','서귀포 표선면 번영로 2486',33.40786,126.77262,['카페·브런치'],'말을 볼 수 있는 초대형 목장카페. 가족여행에 좋아요.','09:00~19:00','수요일',[['5.22','DYoE4xMSXei']]],
 ['오드랑베이커리','제주','제주시 조천읍 조함해안로 552-3',33.54208,126.67155,['빵'],'100만 개 팔린 제주도 빵집.','07:00~22:00','',[['5.15','DYWVMJbBd8a']]]
 ].map(a=>[...a.slice(0,10),a[10]||'',1]).concat([
-// 후기 많은 집(구글 지도 후기 600개 이상, 별점 4.0 이상, 2026-12-25 조회): 이름, 지역, 주소, 위도, 경도, 메뉴, 쉬는 날
+// 구글 인기 맛집(구글 지도 후기 200개 이상, 별점 4.0 이상, 2026-12-25 조회): 이름, 지역, 주소, 위도, 경도, 메뉴, 쉬는 날
+['초밥장이','전주·완주','전주 완산구 전라감영3길',35.81636,127.14322,['초밥'],'일요일'],
+['진미반점','전주·완주','전주 완산구 전라감영3길 12-3',35.8165,127.1434,['짬뽕·중식']],
+['대보장','전주·완주','전주 완산구 전라감영4길 3',35.8157,127.1449,['짬뽕·중식']],
+['진미반점 인후동','전주·완주','전주 덕진구 인후동2가 1551-2',35.8433,127.1484,['짬뽕·중식']],
+['하이퐁 쌀국수','전주·완주','전주 덕진구 건산로',35.8324,127.1582,['태국·아시아']],
+['청정회수산','전주·완주','전주 덕진구 매봉3길 16',35.8421,127.1424,['새우·생선회']],
+['영동슈퍼','전주·완주','전주 완산구 경원동3가 15-6',35.82001,127.14812,['치킨'],'일요일'],
+['PNB풍년제과 본점','전주·완주','전주 완산구 팔달로 180',35.8184,127.1472,['빵']],
+['신동양','익산','익산 갈산동 129-2',35.9365,126.9527,['짬뽕·중식']],
+['초미당','익산','익산 남중동 369-20',35.9522,126.9560,['초밥']],
+['익산돈가스','익산','익산 금마면 미륵사지로 220',36.0043,127.0422,['돈까스']],
+['풍성제과','익산','익산 마동 349-1',35.9344,126.9627,['빵']],
+['회영루','춘천','춘천 금강로 38',37.8809,127.7263,['짬뽕·중식']],
+['죽향','춘천','춘천 효제길 55',37.8708,127.7393,['짬뽕·중식']],
+['한어울','춘천','춘천 옥천동 38-2',37.8826,127.7309,['돈까스']],
+['아리랑떡볶이','춘천','춘천 석사동 662',37.8576,127.7436,['떡볶이']],
+['감자밭','춘천','춘천 신북읍 신샘밭로 674',37.9296,127.7845,['카페·브런치','빵']],
+['대원당','춘천','춘천 퇴계로 191',37.8574,127.7400,['빵']],
+['자유빵집','춘천','춘천 만천로199번길 28',37.8858,127.7522,['빵']],
+['노도고등어회','제주','제주시 서해안로 364',33.5109,126.4839,['새우·생선회']],
+['임성반점','제주','제주시 용화로 57-1',33.5095,126.5098,['짬뽕·중식']],
+['보배반점 제주도청점','제주','제주시 연동 310-13',33.4922,126.4976,['짬뽕·중식']],
+['데미안','제주','제주시 한경면 조수리 1621',33.3293,126.2221,['돈까스']],
+['서황','제주','제주시 애월읍 장소로 205, 2층',33.4343,126.3797,['돈까스']],
+['미쁜제과','제주','서귀포 대정읍 도원남로 16',33.2692,126.1801,['빵','카페·브런치']],
+['서귀피안 베이커리','제주','서귀포 성산읍 신양로122번길 17',33.4352,126.9222,['빵','카페·브런치']],
+['베이커리온유','제주','제주시 우정로 80',33.4857,126.4307,['빵']],
 ['현대옥 전주본점','전주·완주','전주 완산구 화산천변2길 7-4',35.81974,127.11714,['콩나물국밥','국밥·탕']],
 ['전주왱이콩나물국밥','전주·완주','전주 완산구 동문길 88',35.81833,127.14916,['콩나물국밥','국밥·탕']],
 ['삼백집 본점','전주·완주','전주 완산구 전주객사2길 22',35.81783,127.14102,['콩나물국밥','국밥·탕']],
@@ -266,10 +300,10 @@ const A=[
 ].map(a=>[...a.slice(0,5),['관광지'],a[5],'',a[6]||'',[],'',3])).map((a,i)=>({i,k:a[11],n:a[0],r:a[1],ad:a[2],p:[a[3],a[4]],t:a[5],m:a[6],h:a[7],off:a[8],v:a[9],c:a[10]}));
 const O={uni:['전주대 앞',35.8143,127.0905],shin:['전주 신시가지',35.8170,127.1060],han:['전주 한옥마을',35.8150,127.1530],jst:['전주역',35.8498,127.1617],ist:['익산역',35.9405,126.9465],cst:['춘천역',37.8848,127.7167],air:['제주공항',33.5071,126.4930]};
 // ── 음식 그림은 img/*.webp (직접 그린 일러스트)
-const art=k=>`<img class="dish" src="img/${k}.webp" alt="" width="360" height="360" draggable="false">`;
-const GN={soup:'국밥·탕',il:'일식',bun:'분식·치킨',jung:'중식',sea:'해산물',han:'한식',cafe:'카페·빵',asia:'아시아'},TG={soup:'국밥·탕,콩나물국밥,순대·내장,해장국,삼계탕,흑염소',han:'우동·국수,막국수,순두부·두부,버섯·전골,족발,소갈비·고기,비빔밥,닭갈비,흑돼지',jung:'짬뽕·중식',il:'라멘,돈까스',asia:'태국·아시아',bun:'김밥,치킨',sea:'새우·생선회',cafe:'빵,카페·브런치',tour:'관광지'};
+const TINT={soup:'#ffe9d9',han:'#fff3c9',jung:'#ffe1db',il:'#dff1ff',asia:'#dcf6ec',bun:'#fff0b8',sea:'#d9f3fb',cafe:'#fde8ef'};const art=k=>`<img class="dish" src="img/${k}.webp" alt="" width="360" height="360" draggable="false">`;
+const GN={soup:'국밥·탕',il:'일식',bun:'분식·치킨',jung:'중식',sea:'해산물',han:'한식',cafe:'카페·빵',asia:'아시아'},TG={soup:'국밥·탕,콩나물국밥,순대·내장,해장국,삼계탕,흑염소',han:'우동·국수,막국수,순두부·두부,버섯·전골,족발,소갈비·고기,비빔밥,닭갈비,흑돼지',jung:'짬뽕·중식',il:'라멘,돈까스,초밥',asia:'태국·아시아',bun:'김밥,치킨,떡볶이',sea:'새우·생선회',cafe:'빵,카페·브런치',tour:'관광지'};
 const T2G={};for(const k in TG)TG[k].split(',').forEach(t=>T2G[t]=k);A.forEach(s=>s.g=s.n==='승구우동'?'il':T2G[s.t[0]]);
-const KEY='appasuzeo-map-2';let S={t:{},region:'전주·완주',origin:'',radius:'',q:'',pt:null},view=0,gen=new Set(),open=-1,map,mk=[],me,wishLoad;
+const KEY='appasuzeo-map-2';let S={t:{},src:{1:1,2:1},region:'전주·완주',origin:'',radius:'',q:'',pt:null},view=0,gen=new Set(),open=-1,map,mk=[],me,wishLoad;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...S,q:''}))}catch(e){}};
 const km=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const from=()=>S.origin==='pick'||S.origin==='gps'?S.pt:O[S.origin]?.slice(1)||null;
@@ -277,10 +311,12 @@ const likes=s=>s.t.filter(t=>S.t[t]===1),bad=s=>s.t.some(t=>S.t[t]===-1);
 const phone=()=>innerWidth<860,H=()=>$('app').clientHeight;
 
 // ── 첫 화면: 장르 여러 개 고르기
-const GK=['soup','han','jung','il','asia','bun','sea','cafe'],all=()=>A.filter(s=>s.k===1&&(!S.region||s.r===S.region)&&!bad(s)),pool=()=>all().filter(s=>!gen.size||gen.has(s.g));
+const GK=['soup','han','jung','il','asia','bun','sea','cafe'],base=()=>A.filter(s=>s.k<3&&(!S.region||s.r===S.region)&&!bad(s)),all=()=>base().filter(s=>S.src[s.k]),pool=()=>all().filter(s=>!gen.size||gen.has(s.g));
 const fitSel=()=>{const e=$('hr'),c=document.createElement('span');c.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';c.textContent=e.selectedOptions[0]?.text||'';e.parentNode.append(c);e.style.width=`calc(${Math.ceil(c.getBoundingClientRect().width)}px + 1.05em)`;c.remove()};document.fonts?.ready.then(fitSel);addEventListener('resize',fitSel);
-function home(){fitSel();const n={};all().forEach(s=>n[s.g]=(n[s.g]||0)+1);for(const g of[...gen])if(!n[g])gen.delete(g);
- const f=document.activeElement?.dataset?.p;$('pick').innerHTML=GK.map(k=>`<button data-p="${k}" aria-pressed="${gen.has(k)}"${n[k]?'':' disabled'} aria-label="${GN[k]} ${n[k]?n[k]+'곳':'이 지역에는 아직 없음'}">${art(k)}${GN[k]}</button>`).join('');if(f)$('pick').querySelector(`[data-p=${f}]`)?.focus();
+function srcs(){const b=base().filter(s=>!view||!gen.size||gen.has(s.g));document.querySelectorAll('.src').forEach(e=>e.innerHTML=[1,2].map(k=>`<button type="button" data-s="${k}" style="--c:${KD[k][1]}" aria-pressed="${!!S.src[k]}">${k===1?'아빠수저 간 집':'구글 인기 맛집'}<b>${b.filter(s=>s.k===k).length}</b></button>`).join(''))}
+document.addEventListener('click',e=>{const b=e.target.closest('.src [data-s]');if(!b)return;const k=b.dataset.s,o=k==='1'?'2':'1',p=b.parentNode;S.src[k]=S.src[k]?0:1;if(!S.src[k]&&!S.src[o])S.src[o]=1;save();if(view){open=-1;chips();draw(true)}else home();p.querySelector(`[data-s="${k}"]`)?.focus()});
+function home(){fitSel();srcs();const n={};all().forEach(s=>n[s.g]=(n[s.g]||0)+1);for(const g of[...gen])if(!n[g])gen.delete(g);
+ const f=document.activeElement?.dataset?.p;$('pick').innerHTML=GK.map(k=>`<button data-p="${k}" style="--t:${TINT[k]}" aria-pressed="${gen.has(k)}"${n[k]?'':' disabled'} aria-label="${GN[k]} ${n[k]?n[k]+'곳':'이 지역에는 아직 없음'}">${art(k)}${GN[k]}</button>`).join('');if(f)$('pick').querySelector(`[data-p=${f}]`)?.focus();
  const c=pool().length;$('see').textContent=gen.size?`고른 음식 ${c}곳 보기`:`전체 ${c}곳 보기`;$('see').disabled=$('gm-b').disabled=!c;
  const L=Object.keys(S.t).length;document.querySelectorAll('[data-taste]').forEach(b=>b.textContent=L?`내 입맛 ${L}개`:'내 입맛')}
 $('pick').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const g=b.dataset.p;gen.has(g)?gen.delete(g):gen.add(g);home()};
@@ -293,14 +329,14 @@ let game=0,run=0;const rnd=a=>a[Math.floor(Math.random()*a.length)],mix=a=>{a=[.
 const kinds=()=>GK.filter(k=>pool().some(s=>s.g===k));
 function play(m){game=m;const id=++run;$('gt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));[spoon,cup8,sticks][m](id)}
 $('gt').onclick=e=>{const b=e.target.closest('button');if(b)play(+b.dataset.m)};
-function win(s){$('stage').innerHTML=`<div id="win">${art(s.g)}<p>오늘은 여기!</p><h3>${esc(s.n)}</h3><p>${esc(s.m)}</p><div class="row"><button class="big" id="w-go">지도에서 보기</button><button id="w-re">한 번 더</button></div></div>`;$('w-go').onclick=()=>{go(1,[s.g]);sel(s.i,false,true)};$('w-re').onclick=()=>play(game)}
-function spoon(id){const K=kinds();$('stage').innerHTML=`<div id="table"><button id="sp" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 120 120"><g stroke="#2b1a14" stroke-width="3" stroke-linejoin="round"><path d="M56 46h8l1.500 58a5.500 5.500 0 0 1-11 0Z" fill="#a4b0b6"/><ellipse cx="60" cy="24" rx="18" ry="24" fill="#c9d2d6"/></g><path d="M50 15c3-7 9-9 14-8" stroke="#fff" stroke-width="3.500" stroke-linecap="round" fill="none"/><circle cx="60" cy="101" r="3" fill="#e0301e"/></svg></button>${GK.map((k,i)=>{const a=(i/GK.length*360-90)*Math.PI/180;return`<span class="p${K.includes(k)?'':' no'}" data-g="${k}" style="left:${50+36.5*Math.cos(a)}%;top:${49+36.5*Math.sin(a)}%">${art(k)}${GN[k]}</span>`}).join('')}</div><button class="big" id="spin">숟가락 돌리기</button>`;
+function win(s){$('stage').innerHTML=`<div id="win">${art(s.g)}<p>${s.k===2?'오늘은 여기! 구글 인기 맛집이에요.':'오늘은 여기! 아빠수저가 다녀온 집이에요.'}</p><h3>${esc(s.n)}</h3><p>${esc(s.m||s.t.join(', '))}</p><div class="row"><button class="big" id="w-go">지도에서 보기</button><button id="w-re">한 번 더</button></div></div>`;$('w-go').onclick=()=>{go(1,[s.g]);sel(s.i,false,true)};$('w-re').onclick=()=>play(game)}
+function spoon(id){const K=kinds();$('stage').innerHTML=`<div id="table"><button id="sp" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 120 120"><g stroke="#8a5436" stroke-width="3" stroke-linejoin="round"><path d="M56 46h8l1.500 58a5.500 5.500 0 0 1-11 0Z" fill="#a4b0b6"/><ellipse cx="60" cy="24" rx="18" ry="24" fill="#c9d2d6"/></g><path d="M50 15c3-7 9-9 14-8" stroke="#fff" stroke-width="3.500" stroke-linecap="round" fill="none"/><circle cx="60" cy="101" r="3" fill="#e0301e"/></svg></button>${GK.map((k,i)=>{const a=(i/GK.length*360-90)*Math.PI/180;return`<span class="p${K.includes(k)?'':' no'}" data-g="${k}" style="left:${50+36.5*Math.cos(a)}%;top:${49+36.5*Math.sin(a)}%">${art(k)}${GN[k]}</span>`}).join('')}</div><button class="big" id="spin">숟가락 돌리기</button>`;
  $('spin').onclick=$('sp').onclick=()=>{if($('spin').disabled)return;const s=rnd(pool()),i=GK.indexOf(s.g),q=calm();$('spin').disabled=true;$('spin').textContent='어디로 갈까';$('sp').classList.add('go');$('sp').style.setProperty('--r',1440+i/GK.length*360+'deg');
   setTimeout(()=>{if(id!==run)return;$('table').querySelector(`[data-g=${s.g}]`).classList.add('hit');setTimeout(()=>id===run&&win(s),q?300:750)},q?0:2300)}}
 function cup8(){let now=mix(kinds()),next=[],i=0;const step=()=>{
   if(i>=now.length-1){if(i<now.length)next.push(now[i]);now=next;next=[];i=0}
   if(now.length===1){const g=now[0],n=pool().filter(s=>s.g===g).length;$('stage').innerHTML=`<div id="win">${art(g)}<p>오늘의 우승 메뉴</p><h3>${GN[g]}</h3><div class="row"><button class="big" id="w-go">${n}곳 보기</button><button id="w-re">한 번 더</button></div></div>`;$('w-go').onclick=()=>go(1,[g]);$('w-re').onclick=()=>play(1);return}
-  const a=now[i],b=now[i+1],t=Math.floor(now.length/2);$('stage').innerHTML=`<p>${now.length===2?'결승':`${now.length}강 ${i/2+1}/${t}`}. 더 먹고 싶은 쪽을 누르세요</p><div id="vs"><button data-v="${a}">${art(a)}${GN[a]}</button><button data-v="${b}">${art(b)}${GN[b]}</button></div>`;
+  const a=now[i],b=now[i+1],t=Math.floor(now.length/2);$('stage').innerHTML=`<p>${now.length===2?'결승':`${now.length}강 ${i/2+1}/${t}`}. 더 먹고 싶은 쪽을 누르세요</p><div id="vs"><button data-v="${a}" style="--t:${TINT[a]}">${art(a)}${GN[a]}</button><button data-v="${b}" style="--t:${TINT[b]}">${art(b)}${GN[b]}</button></div>`;
   $('vs').onclick=e=>{const x=e.target.closest('button');if(!x)return;next.push(x.dataset.v);i+=2;step()}};step()}
 function sticks(id){const c=mix(pool()).slice(0,5);$('stage').innerHTML=`<p>젓가락 하나를 뽑으세요</p><div id="cup">${c.map((s,i)=>`<button style="--i:${i+(5-c.length)/2}" data-c="${i}" aria-label="${i+1}번 젓가락"></button>`).join('')}<div>아빠수저</div></div>`;
  $('cup').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$('cup').querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('up');setTimeout(()=>id===run&&win(c[+b.dataset.c]),calm()?100:850)}}
@@ -309,22 +345,22 @@ function go(v,g){run++;if(!v){document.body.classList.add('home');$('app').inert
  if(!view)history.pushState({v:1},'');view=v;gen=new Set(g);open=-1;$('home').inert=true;document.body.classList.remove('home');$('play').hidden=v!==5;$('app').inert=v===5;if(v===5){play(0);$('gh').focus({preventScroll:true});return}
  S.q=$('q').value='';$('region').value=S.region;$('origin').value=S.origin;$('radius').value=S.radius;
  if(!map&&map!==null){try{mapInit();map.on('zoom',()=>document.body.classList.toggle('names',map.getZoom()>14.6))}catch(e){map=null;$('map').textContent='지도를 불러오지 못했어요. 목록은 그대로 쓸 수 있어요.'}}
- const w=v===4;$('bar').hidden=$('scroll').hidden=w;$('wish').hidden=!w;$('gs').hidden=v>2;sheet(w?2:1);if(w)wishLoad?.();chips();draw(true);$('tt').focus({preventScroll:true})}
+ const w=v===4;$('bar').hidden=$('scroll').hidden=w;$('wish').hidden=!w;$('gs').hidden=v>1;sheet(w?2:1);if(w)wishLoad?.();chips();draw(true);$('tt').focus({preventScroll:true})}
 addEventListener('popstate',()=>{if(view)go(0)});$('bk').onclick=$('pb').onclick=()=>history.state?.v?history.back():go(0);
-function chips(){if(view>2)return;const h={};A.forEach(s=>{if(s.k===view&&(!S.region||s.r===S.region)&&!bad(s))h[s.g]=1});$('gs').innerHTML=`<button class="all" data-g="" aria-pressed="${!gen.size}">전체</button>`+GK.filter(k=>h[k]||gen.has(k)).map(k=>`<button data-g="${k}" aria-pressed="${gen.has(k)}">${art(k)}${GN[k]}</button>`).join('');$('gs').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
+function chips(){if(view>1)return;const h={};A.forEach(s=>{if(s.k<3&&S.src[s.k]&&(!S.region||s.r===S.region)&&!bad(s))h[s.g]=1});$('gs').innerHTML=`<button class="all" data-g="" aria-pressed="${!gen.size}">전체</button>`+GK.filter(k=>h[k]||gen.has(k)).map(k=>`<button data-g="${k}" aria-pressed="${gen.has(k)}">${art(k)}${GN[k]}</button>`).join('');$('gs').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
 $('gs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g,x=$('gs').scrollLeft;if(!g)gen.clear();else gen.has(g)?gen.delete(g):gen.add(g);open=-1;chips();$('gs').scrollLeft=x;draw(true)};
 
 const paint=(m,s,on)=>{const e=m.getElement();e.className=e.className.replace(/ ?\bbig\b/g,'')+(on?' big':'');e.style.zIndex=on?9:likes(s).length?3:2;e.style.setProperty('--c',KD[s.k][1]);e.innerHTML=`<span class="c">${art(s.g)}</span><b>${esc(s.n)}</b>`};
 function pick(){const f=from(),q=S.q.trim().toLowerCase();let hid=0;
- const r=A.filter(s=>{if(s.k!==view||gen.size&&!gen.has(s.g)||S.region&&s.r!==S.region)return 0;if(bad(s)){hid++;return 0}
+ const r=A.filter(s=>{if((view===1?s.k>2||!S.src[s.k]:s.k!==view)||gen.size&&!gen.has(s.g)||S.region&&s.r!==S.region)return 0;if(bad(s)){hid++;return 0}
   s.d=f?km(f,s.p):null;if(f&&S.radius&&s.d>+S.radius)return 0;return !q||[s.n,s.ad,s.m,...s.t].join(' ').toLowerCase().includes(q)});
- r.sort((a,b)=>(likes(b).length>0)-(likes(a).length>0)||(f?a.d-b.d:a.i-b.i));return[r,hid]}
+ r.sort((a,b)=>(likes(b).length>0)-(likes(a).length>0)||(f?a.d-b.d:a.k-b.k||a.i-b.i));return[r,hid]}
 function draw(fit){save();const[r,hid]=pick(),f=from();if(!r.some(s=>s.i===open))open=-1;
- $('tt').textContent=view===4?'우리 동네 와주세요':gen.size&&view===1?gen.size<3?[...gen].map(g=>GN[g]).join(', '):`고른 음식 ${gen.size}가지`:KD[view][0];$('sub').textContent=view===2?'구글 후기가 600개 넘는 집이에요. 아빠수저가 가본 곳은 아니에요.':view===1&&gen.size?'아빠수저가 다녀온 곳':'';$('sub').hidden=!$('sub').textContent;
+ $('tt').textContent=view===4?'우리 동네 와주세요':view===3?'관광지':!gen.size?'맛집 전체':gen.size<3?[...gen].map(g=>GN[g]).join(', '):`고른 음식 ${gen.size}가지`;$('sub').textContent='';$('sub').hidden=true;$('bar').querySelector('.src').hidden=view!==1;if(view===1)srcs();
  $('radius').hidden=!f;$('bar').classList.toggle('near',!!f);const lv=Object.values(S.t).includes(1);
  $('sum').textContent=`${r.length}곳${f?', 가까운 순서':''}${lv?', 좋아하는 메뉴 먼저':''}${hid?`. 싫어하는 메뉴 ${hid}곳은 뺐어요`:''}`;
- $('rows').innerHTML=r.map(s=>{const lk=likes(s).length,on=s.i===open,right=f?(s.d<1?Math.round(s.d*100)*10+'m':s.d.toFixed(1)+'km'):S.region?'':s.r,one=s.m.split(/(?<=\.) /)[0]||s.t.join(', ');
-  return`<article class="s${on?' on':''}" id="s${s.i}"><button data-i="${s.i}" aria-expanded="${on}">${art(s.g)}<span><h3>${esc(s.n)}</h3><span class="m">${lk?'<span class="like">내 입맛</span>':''}${esc(on?s.t.join(', '):one)}</span></span><span class="d">${esc(right)}</span></button>${on?`<div class="x">${s.m?`<p>${esc(s.m)}</p>`:''}<dl><dt>주소</dt><dd>${esc(s.ad)}</dd>${s.k===1?`<dt>영업</dt><dd>${s.h?esc(s.h):'확인 중이에요'}</dd>`:''}${s.off?`<dt>쉬는 날</dt><dd>${esc(s.off)}</dd>`:''}</dl>${s.c?`<p class="chk">${esc(s.c)}</p>`:''}<div class="row">${s.v.map(v=>`<a class="b v" target="_blank" rel="noopener" href="https://www.instagram.com/${v[2]||'reel'}/${v[1]}/">${v[0]} 영상 보기</a>`).join('')}<a class="b" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${encodeURIComponent((s.r==='전주·완주'?'':s.r+' ')+s.n.replace(/ \(.*/,''))}">네이버지도로 길찾기</a></div></div>`:''}</article>`}).join('')||(view<4?`<div class="empty"><h3>여기에는 아직 없어요</h3><p>다른 지역이나 다른 음식을 골라 보세요.</p><button id="clr">전체 지역에서 보기</button></div>`:'');
+ const gr=view===1&&!f&&!lv;let pk=0;$('rows').innerHTML=r.map(s=>{let hd='';if(gr&&s.k!==pk){pk=s.k;hd=`<div class="g" style="--c:${KD[pk][1]}"><h2>${KD[pk][0]}</h2>${pk===2?'<p>구글 지도 후기 200개 이상, 별점 4.0 이상인 집이에요. 아빠수저가 가본 곳은 아니에요.</p>':''}</div>`}const lk=likes(s).length,on=s.i===open,right=f?(s.d<1?Math.round(s.d*100)*10+'m':s.d.toFixed(1)+'km'):S.region?'':s.r,one=s.m.split(/(?<=\.) /)[0]||s.t.join(', ');
+  return hd+`<article class="s${on?' on':''}" id="s${s.i}"><button data-i="${s.i}" aria-expanded="${on}">${art(s.g)}<span><h3>${esc(s.n)}</h3><span class="m">${lk?'<span class="like">내 입맛</span>':''}${s.k===2&&!gr?'<span class="goo">구글</span> ':''}${esc(on?s.t.join(', '):one)}</span></span><span class="d">${esc(right)}</span></button>${on?`<div class="x">${s.m?`<p>${esc(s.m)}</p>`:''}<dl><dt>주소</dt><dd>${esc(s.ad)}</dd>${s.k===2?'<dt>출처</dt><dd>구글 지도 (2026년 12월 25일)</dd>':''}${s.k===1?`<dt>영업</dt><dd>${s.h?esc(s.h):'확인 중이에요'}</dd>`:''}${s.off?`<dt>쉬는 날</dt><dd>${esc(s.off)}</dd>`:''}</dl>${s.c?`<p class="chk">${esc(s.c)}</p>`:''}<div class="row">${s.v.map(v=>`<a class="b v" target="_blank" rel="noopener" href="https://www.instagram.com/${v[2]||'reel'}/${v[1]}/">${v[0]} 영상 보기</a>`).join('')}<a class="b" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${encodeURIComponent((s.r==='전주·완주'?'':s.r+' ')+s.n.replace(/ \(.*/,''))}">네이버지도로 길찾기</a></div></div>`:''}</article>`}).join('')||(view<4?`<div class="empty"><h3>여기에는 아직 없어요</h3><p>다른 지역이나 다른 음식을 골라 보세요.</p><button id="clr">전체 지역에서 보기</button></div>`:'');
  if(fit)$('scroll').scrollTop=0;
  if(!map)return;
  mk.forEach((m,i)=>{const s=A[i],v=r.includes(s);if(v){paint(m,s,i===open);if(!m._on){m.addTo(map);m._on=1}}else if(m._on){m.remove();m._on=0}});
@@ -423,7 +459,7 @@ if(API){let W=null,dev,mine={};try{dev=localStorage.getItem('appasuzeo-dev');if(
   if(!o.area||!o.shop){msg('지역과 가게 이름을 적어 주세요.');return}if(!/^@?[a-zA-Z0-9._]{1,30}$/.test(o.ig)){msg('인스타 아이디를 확인해 주세요. 영어, 숫자, 점, 밑줄만 쓸 수 있어요.');return}if(o.reels.length!==5){msg('댓글 단 릴스를 5개 골라 주세요.');return}
   msg();$('send').disabled=true;$('send').textContent='보내는 중';let j;try{j=await post(o)}catch(x){j={ok:0,msg:'보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}}$('send').disabled=false;$('send').textContent='신청하기';
   if(!j.ok){msg(j.msg);return}e.target.reset();$('cnt').textContent='0/5';$('ask').close();$('wl').insertAdjacentHTML('afterbegin','<p class="empty"><b>신청했어요.</b> 아빠수저가 댓글을 확인하면 여기에 올라와요.</p>')}}
-try{const n=localStorage.getItem(KEY),old=JSON.parse(localStorage.getItem('appasuzeo-map-1')||'{}');Object.assign(S,n?JSON.parse(n):{t:old.t||{}})}catch(e){}
+try{const n=localStorage.getItem(KEY),old=JSON.parse(localStorage.getItem('appasuzeo-map-1')||'{}');Object.assign(S,n?JSON.parse(n):{t:old.t||{}});if(!S.src||!S.src[1]&&!S.src[2])S.src={1:1,2:1}}catch(e){}
 S.origin=S.radius='';if(![...$('hr').options].some(o=>o.value===S.region))S.region='전주·완주';if(history.state?.v)history.replaceState(null,'');
 $('hr').value=S.region;home();
 }</script></body></html>
